@@ -28,12 +28,20 @@ def check_issues_for_unchecked_checkboxes(issues):
             # Reopen the issue and add a comment
             issue.edit(state="open")
             issue.create_comment("This issue is still pending. Please complete it before closing the issue.")
+######################## we will do multithreading here to check for unassigned issues and unchecked checkboxes in parallel.
+def check_issues_for_unassigned_issues(issue):
+        if not issue.assignees:
+            print(f"Issue #{issue.number} titled '{issue.title}' is unassigned.")
+            # Reopen the issue and add a comment
+            issue.edit(state="open")
+            issue.create_comment("This issue is unassigned. Please assign it to someone before closing the issue.")
 
 def main():
     # Public Web Github
     g = Github(auth=auth)
     issues = get_repo_issues("developer-party/expr-repo-dhruv", g)
     check_issues_for_unchecked_checkboxes(issues)
+    check_issues_for_unassigned_issues(issues)
     g.close()
 
 main()
